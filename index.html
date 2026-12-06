@@ -13,6 +13,10 @@ body{background:radial-gradient(circle at top,#1e293b 0,var(--bg) 70%) fixed;col
 header{text-align:center;margin:12px 0 28px}
 h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(135deg,#fff 30%,#fca5a5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .lead{color:var(--muted);font-size:15px}
+.cd{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:66px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd b{display:block;font-size:20px;line-height:1.4;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:20px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
 h2{font-size:18px;font-weight:700;margin-bottom:12px}
 p{font-size:15px;color:#cbd5e1;max-width:62ch}
@@ -39,6 +43,10 @@ ul li::before{content:none}
   <header>
     <h1>Тайный Санта</h1>
     <p class="lead" style="margin:0 auto">Инструкция для участников</p>
+    <div class="cd" aria-label="Время до Нового года">
+      <div><b id="cd-d">00</b><span>дней</span></div><div><b id="cd-h">00</b><span>часов</span></div>
+      <div><b id="cd-m">00</b><span>минут</span></div><div><b id="cd-s">00</b><span>секунд</span></div>
+    </div>
   </header>
 
   <section class="card">
@@ -75,6 +83,18 @@ ul li::before{content:none}
 
   <a class="btn" href="index.html">Перейти к жеребьёвке</a>
 </div>
+<script>
+function updateCountdown() {
+  const now = new Date(), diff = new Date(now.getFullYear() + 1, 0, 1) - now;
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("cd-d").textContent = pad(Math.floor(diff / 864e5));
+  document.getElementById("cd-h").textContent = pad(Math.floor(diff / 36e5) % 24);
+  document.getElementById("cd-m").textContent = pad(Math.floor(diff / 6e4) % 60);
+  document.getElementById("cd-s").textContent = pad(Math.floor(diff / 1e3) % 60);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 <script>
 (function(){
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
